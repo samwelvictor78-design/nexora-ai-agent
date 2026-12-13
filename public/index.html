@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>NEXORA AI AGENT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:#1c3550;--cyan:#35d9f5;--blue:#478bff;--purple:#9875ff;--text:#eaf5ff;--muted:#8ba4bc;--green:#4ee0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#132d4c 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}.shell{max-width:1250px;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:1.5px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#06111f;font-weight:900;font-size:21px;box-shadow:0 0 30px #35d9f544}.tag{color:var(--muted);font-size:12px;margin-top:4px}.pill{border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:var(--muted);font-size:12px}
+.hero{padding:34px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(115deg,#102a43dd,#0b192bdd);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:4%;top:-130px;background:#35d9f51c;filter:blur(5px)}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(28px,5vw,48px);margin:12px 0 10px;max-width:720px}.hero p{color:var(--muted);line-height:1.7;max-width:680px;margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.stat{font-size:22px;font-weight:800;margin-top:9px}.label{font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#687b8d;margin-right:7px}.dot.ok{background:var(--green);box-shadow:0 0 12px #4ee0a077}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card h2{font-size:16px;margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}input,textarea,select{width:100%;background:#071525;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;outline:none}input:focus,textarea:focus{border-color:var(--cyan)}textarea{min-height:100px;resize:vertical}.btn{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,var(--cyan),#6ba7ff);color:#06111f;font-weight:800;cursor:pointer}.btn.secondary{background:#152c43;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.hint{font-size:11px;color:var(--muted);line-height:1.6}.msglist{max-height:390px;overflow:auto}.msg{border-top:1px solid var(--line);padding:12px 0}.msg small{color:var(--muted)}.msg p{margin:6px 0 0;line-height:1.5;overflow-wrap:anywhere}.hidden{display:none!important}.login{max-width:420px;margin:10vh auto}.notice{font-size:12px;color:var(--muted);margin-top:13px;line-height:1.6}.footer{text-align:center;color:#637c94;font-size:11px;padding:28px}.error{color:#ff9eaa;font-size:12px;margin-top:10px}.success{color:var(--green);font-size:12px;margin-top:10px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.shell{padding:16px}.hero{padding:24px}}@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.top{align-items:flex-start}.pill{font-size:10px}}
+</style></head><body>
+<div id="loginView" class="shell login">
+  <div class="brand"><div class="logo">N</div><div>NEXORA AI AGENT<div class="tag">YOUR DIGITAL OPERATIONS ASSISTANT</div></div></div>
+  <section class="card" style="margin-top:25px"><h2>Sign in to your workspace</h2>
+    <form id="loginForm"><div class="field"><label>Admin email</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" style="width:100%">Sign in</button><div id="loginError" class="error"></div></form>
+    <p class="notice">Set ADMIN_EMAIL and ADMIN_PASSWORD in your hosting environment before signing in.</p>
+  </section>
+</div>
+<div id="appView" class="shell hidden">
+<header class="top"><div class="brand"><div class="logo">N</div><div>NEXORA AI AGENT<div class="tag">ONE ASSISTANT · MULTIPLE CHANNELS</div></div></div><div class="row"><span class="pill">● SECURE WORKSPACE</span><button id="logout" class="btn secondary">Log out</button></div></header>
+<section class="hero"><div class="eyebrow">INTELLIGENT AUTOMATION PLATFORM</div><h1>Your digital world, managed from one place.</h1><p>Monitor incoming conversations, draft AI responses and manage connected business channels. Personal account messages can be drafted here; supported automatic messaging uses official business APIs.</p></section>
+<div class="grid">
+ <div class="card"><div class="label"><span id="dbDot" class="dot"></span>DATABASE</div><div id="dbStat" class="stat">Checking</div></div>
+ <div class="card"><div class="label"><span id="aiDot" class="dot"></span>AI ENGINE</div><div id="aiStat" class="stat">Checking</div></div>
+ <div class="card"><div class="label"><span id="waDot" class="dot"></span>WHATSAPP</div><div id="waStat" class="stat">Checking</div></div>
+ <div class="card"><div class="label"><span id="fbDot" class="dot"></span>FACEBOOK PAGE</div><div id="fbStat" class="stat">Checking</div></div>
+</div>
+<div class="layout">
+ <section class="card"><div class="row" style="justify-content:space-between"><h2>Conversation inbox</h2><button id="refresh" class="btn secondary">Refresh</button></div><div id="messages" class="msglist"><p class="hint">Loading messages…</p></div></section>
+ <section class="card"><h2>AI reply assistant</h2><p class="hint">Paste a message to generate a suggested reply. Review it before sending.</p>
+  <div class="field"><label>Incoming message</label><textarea id="incoming" placeholder="Paste a customer or personal message here…"></textarea></div>
+  <button id="draft" class="btn">Generate AI reply</button>
+  <div class="field"><label>Suggested reply (editable)</label><textarea id="suggestion" placeholder="Your AI draft will appear here…"></textarea></div>
+  <div class="hint">Send business replies only to people who have contacted you or otherwise opted in, and follow each platform's messaging rules.</div>
+  <div id="draftStatus" class="notice"></div>
+ </section>
+</div>
+<section class="card" style="margin-top:16px"><h2>Send a business reply</h2><div class="row">
+ <div style="flex:1;min-width:130px"><label class="hint">Channel</label><select id="channel"><option value="whatsapp">WhatsApp</option><option value="facebook">Facebook Messenger</option></select></div>
+ <div style="flex:2;min-width:180px"><label class="hint">Recipient ID / phone number</label><input id="recipient" placeholder="WhatsApp number with country code or Messenger PSID"></div>
+ </div><div class="field"><label>Message</label><textarea id="sendText" placeholder="Type the approved reply…"></textarea></div><button id="send" class="btn">Send business reply</button><div id="sendStatus" class="notice"></div>
+</section>
+<div class="notice">Personal WhatsApp accounts and personal Facebook profiles do not provide unrestricted official bot access. This workspace supports personal-message drafting, while live automation is for eligible WhatsApp Business and Facebook Pages integrations.</div>
+<footer class="footer">NEXORA AI AGENT · Built by Samuel Victor Kibet</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+async function api(url,opts={}){const r=await fetch(url,{credentials:"same-origin",headers:{"Content-Type":"application/json",...(opts.headers||{})},...opts});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"Request failed");return d}
+function status(id,text,ok){$(id).textContent=text;$(id.replace("Stat","Dot")).className="dot"+(ok?" ok":"")}
+async function boot(){try{const me=await api("/api/me");if(me.authenticated){$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");await loadAll()}}catch{}}
+async function loadAll(){try{const s=await api("/api/status");status("dbStat",s.database,s.database==="connected");status("aiStat",s.ai?"Ready":"Not configured",s.ai);status("waStat",s.whatsapp?"Connected":"Not configured",s.whatsapp);status("fbStat",s.facebook?"Connected":"Not configured",s.facebook);await loadMessages()}catch(e){console.error(e)}}
+async function loadMessages(){try{const rows=await api("/api/messages");$("messages").innerHTML=rows.length?rows.map(m=>`<div class="msg"><small>${esc(m.channel)} · ${esc(m.direction)} · ${new Date(m.createdAt).toLocaleString()} · ${esc(m.contact||"")}</small><p>${esc(m.text||"")}</p></div>`).join(""):'<p class="hint">No messages received yet. Connect a webhook to start receiving conversations.</p>'}catch(e){$("messages").textContent=e.message}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginError").textContent="";try{await api("/api/login",{method:"POST",body:JSON.stringify({email:$("email").value,password:$("password").value})});$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");await loadAll()}catch(err){$("loginError").textContent=err.message}});
+$("logout").onclick=async()=>{await api("/api/logout",{method:"POST"});location.reload()};
+$("refresh").onclick=loadMessages;
+$("draft").onclick=async()=>{const b=$("draft");b.disabled=true;$("draftStatus").textContent="Thinking…";try{const d=await api("/api/draft",{method:"POST",body:JSON.stringify({text:$("incoming").value})});$("suggestion").value=d.reply;$("draftStatus").textContent="Draft ready. Review before using."}catch(e){$("draftStatus").textContent=e.message}finally{b.disabled=false}};
+$("send").onclick=async()=>{const b=$("send");b.disabled=true;$("sendStatus").textContent="Sending…";try{await api("/api/reply",{method:"POST",body:JSON.stringify({channel:$("channel").value,recipient:$("recipient").value.trim(),text:$("sendText").value.trim()})});$("sendStatus").textContent="Message sent.";await loadMessages()}catch(e){$("sendStatus").textContent=e.message}finally{b.disabled=false}};
+boot();
+</script></body></html>
